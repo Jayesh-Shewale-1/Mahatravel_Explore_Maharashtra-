@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In – MahaTravel | Explore Maharashtra{% endblock %}
+
+{% block content %}
+<div class="py-5" style="background: linear-gradient(135deg, rgba(13, 71, 161, 0.04) 0%, rgba(245, 124, 0, 0.05) 100%); min-height: 80vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row justify-content-center align-items-stretch g-0 rounded-4 overflow-hidden shadow-lg border bg-white" style="max-width: 1000px; margin: 0 auto;">
+            
+            <!-- Left Side: Maharashtra Showcase Visual Banner -->
+            <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-between p-5 text-white position-relative" style="background: linear-gradient(145deg, rgba(13, 71, 161, 0.94) 0%, rgba(10, 56, 128, 0.88) 50%, rgba(230, 81, 0, 0.88) 100%), url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;">
+                
+                <div>
+                    <!-- Badge -->
+                    <span class="badge rounded-pill bg-warning text-dark px-3 py-2 fw-bold text-uppercase mb-3" style="letter-spacing: 0.06em;">
+                        <i class="fa-solid fa-flag me-1"></i> Official Portal
+                    </span>
+
+                    <h2 class="display-6 fw-bold text-white mb-2">Explore the Glory of Maharashtra</h2>
+                    <p class="text-white opacity-90 small lh-lg mb-4">
+                        From the historic ramparts of Raigad and Sinhagad to the divine tranquility of Shirdi and Trimbakeshwar, plan your authentic journey today.
+                    </p>
+
+                    <!-- Feature bullets -->
+                    <div class="d-flex flex-column gap-3 mb-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-white bg-opacity-20 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                <i class="fa-solid fa-chess-rook text-warning"></i>
+                            </div>
+                            <span class="small fw-semibold text-white">350+ Forts & Sahyadri Trekking Trails</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-white bg-opacity-20 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                <i class="fa-solid fa-place-of-worship text-warning"></i>
+                            </div>
+                            <span class="small fw-semibold text-white">Revered Jyotirlingas & Spiritual Pilgrimages</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-white bg-opacity-20 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                <i class="fa-solid fa-umbrella-beach text-warning"></i>
+                            </div>
+                            <span class="small fw-semibold text-white">Sun-kissed Konkan Beaches & Hill Stations</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-circle bg-white bg-opacity-20 d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;">
+                                <i class="fa-solid fa-shield-halved text-warning"></i>
+                            </div>
+                            <span class="small fw-semibold text-white">100% Verified Stays & Certified Local Guides</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer note on left banner -->
+                <div class="pt-3 border-top border-white border-opacity-25 d-flex align-items-center justify-content-between small text-white opacity-75">
+                    <span>MahaTravel Tourism Partner</span>
+                    <span class="font-monospace">Maharashtra, India</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Login Form -->
+            <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+                
+                <div class="text-center text-lg-start mb-4">
+                    <div class="d-inline-flex align-items-center gap-2 mb-2">
+                        <div class="brand-icon" style="width: 40px; height: 40px; background: linear-gradient(135deg, #f57c00, #e65100); color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+                            <i class="fa-solid fa-mountain-sun"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0 brand-font text-primary">Maha<span style="color: #f57c00;">Travel</span></h4>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-1">Welcome Back</h3>
+                    <p class="text-muted small mb-0">Sign in to your account to manage bookings & explore trips</p>
+                </div>
+
+                <!-- 1-Click Fast Login for Testing / Review -->
+                <div class="p-3 rounded-3 mb-4 bg-light border">
+                    <div class="small fw-bold text-dark mb-2 d-flex align-items-center gap-1">
+                        <i class="fa-solid fa-bolt text-warning"></i> Quick 1-Click Login:
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <a href="{{ url_for('demo_login', role='customer') }}" class="btn btn-outline-primary btn-sm w-100 py-2 fw-semibold" title="Instant customer login">
+                                <i class="fa-solid fa-user me-1"></i> Customer
+                            </a>
+                        </div>
+                        <div class="col-6">
+                            <a href="{{ url_for('demo_login', role='admin') }}" class="btn btn-outline-warning text-dark btn-sm w-100 py-2 fw-bold" title="Instant admin login">
+                                <i class="fa-solid fa-shield-halved me-1"></i> Admin
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="position-relative text-center mb-4">
+                    <hr class="text-muted opacity-25">
+                    <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 small text-muted text-uppercase fw-semibold" style="letter-spacing: 0.05em;">
+                        or enter details
+                    </span>
+                </div>
+
+                <!-- Standard Login Form -->
+                <form action="{{ url_for('login', next=request.args.get('next')) }}" method="POST">
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold small text-muted text-uppercase">
+                            <i class="fa-solid fa-envelope text-primary me-1"></i> Email Address
+                        </label>
+                        <input type="email" name="email" id="email" class="form-control form-control-lg fs-6" placeholder="name@example.com" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label for="password" class="form-label fw-bold small text-muted text-uppercase mb-0">
+                                <i class="fa-solid fa-lock text-primary me-1"></i> Password
+                            </label>
+                        </div>
+                        <input type="password" name="password" id="password" class="form-control form-control-lg fs-6 mt-1" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="remember" id="remember" checked>
+                            <label class="form-check-label small text-secondary" for="remember">
+                                Keep me signed in
+                            </label>
+                        </div>
+                        <a href="{{ url_for('faq') }}" class="small text-muted text-decoration-none">Need help?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-maha-primary w-100 py-3 fs-6 fw-bold shadow-sm">
+                        <i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Sign In to Account
+                    </button>
+                </form>
+
+                <!-- Guest & Register Links -->
+                <div class="d-flex flex-column gap-2 text-center mt-4 pt-3 border-top small">
+                    <div>
+                        Don't have an account yet? 
+                        <a href="{{ url_for('register') }}" class="text-primary fw-bold">Register here</a>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('guest_mode') }}" class="text-muted fw-semibold text-decoration-none">
+                            <i class="fa-solid fa-compass me-1 text-warning"></i> Continue to Website as Guest &rarr;
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

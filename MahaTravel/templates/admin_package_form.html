@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Tour Package – Admin Console | MahaTravel{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+                <div class="p-4 text-white" style="background: linear-gradient(135deg, #0d47a1, #1565c0);">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-1">ADMIN ACTION</span>
+                            <h3 class="fw-bold mb-0 text-white">{{ action }} Tour Package</h3>
+                        </div>
+                        <a href="{{ url_for('admin_dashboard') }}#packages" class="btn btn-outline-light btn-sm rounded-pill">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <form action="" method="POST">
+                        <div class="mb-3">
+                            <label for="destination_id" class="form-label fw-bold small text-muted text-uppercase">Associated Destination *</label>
+                            <select name="destination_id" id="destination_id" class="form-select form-select-lg" required>
+                                <option value="">-- Choose Destination --</option>
+                                {% for d in destinations %}
+                                <option value="{{ d.id }}" {% if package and package.destination_id == d.id %}selected{% endif %}>
+                                    {{ d.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-8">
+                                <label for="package_name" class="form-label fw-bold small text-muted text-uppercase">Package Name *</label>
+                                <input type="text" name="package_name" id="package_name" class="form-control" value="{{ package.package_name if package else '' }}" placeholder="e.g. Raigad Royal Heritage Trek" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="package_type" class="form-label fw-bold small text-muted text-uppercase">Package Tier</label>
+                                <select name="package_type" id="package_type" class="form-select">
+                                    <option value="Standard" {% if package and package.package_type == 'Standard' %}selected{% endif %}>Standard</option>
+                                    <option value="Deluxe" {% if package and package.package_type == 'Deluxe' %}selected{% endif %}>Deluxe</option>
+                                    <option value="Premium" {% if package and package.package_type == 'Premium' %}selected{% endif %}>Premium</option>
+                                    <option value="Adventure" {% if package and package.package_type == 'Adventure' %}selected{% endif %}>Adventure</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="duration" class="form-label fw-bold small text-muted text-uppercase">Duration *</label>
+                                <input type="text" name="duration" id="duration" class="form-control" value="{{ package.duration if package else '2 Days / 1 Night' }}" placeholder="e.g. 2 Days / 1 Night" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="price" class="form-label fw-bold small text-muted text-uppercase">Price Per Person (₹) *</label>
+                                <input type="number" name="price" id="price" class="form-control" value="{{ package.price if package else '2999' }}" min="0" step="50" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inclusions" class="form-label fw-bold small text-muted text-uppercase">Inclusions (Comma-separated) *</label>
+                            <textarea name="inclusions" id="inclusions" rows="3" class="form-control" placeholder="Ropeway passes, Heritage guided walk, Tent stay, Traditional Maharashtrian meals, AC Cab" required>{{ package.inclusions if package else '' }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="highlights" class="form-label fw-bold small text-muted text-uppercase">Tour Highlight / Special Note</label>
+                            <input type="text" name="highlights" id="highlights" class="form-control" value="{{ package.highlights if package else '' }}" placeholder="Sunrise from Takmak Tok, Audio-visual history session">
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-maha-blue px-4 py-2 fs-6">
+                                <i class="fa-solid fa-floppy-disk me-1"></i> {{ action }} Package
+                            </button>
+                            <a href="{{ url_for('admin_dashboard') }}#packages" class="btn btn-outline-secondary px-4 py-2">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

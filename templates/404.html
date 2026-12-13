@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}404 – Destination Not Found | MahaTravel{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center my-md-5">
+    <div class="py-5">
+        <div class="display-1 fw-bold text-warning mb-2 font-monospace">404</div>
+        <h2 class="display-6 fw-bold text-dark mb-3">You've Wandered Off The Trail!</h2>
+        <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
+            The page or destination you are searching for does not exist or might have been relocated to another ridge.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('index') }}" class="btn btn-maha-primary px-4 py-2">
+                <i class="fa-solid fa-house me-2"></i> Return to Homepage
+            </a>
+            <a href="{{ url_for('destinations') }}" class="btn btn-maha-outline px-4 py-2">
+                <i class="fa-solid fa-compass me-2"></i> Explore Destinations
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

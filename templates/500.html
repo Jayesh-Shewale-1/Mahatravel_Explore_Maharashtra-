@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}500 – Internal Server Error | MahaTravel{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center my-md-5">
+    <div class="py-5">
+        <div class="display-1 fw-bold text-danger mb-2 font-monospace">500</div>
+        <h2 class="display-6 fw-bold text-dark mb-3">Temporary Server Hitch</h2>
+        <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
+            Our servers encountered a temporary issue while serving your request. Our engineering team has been notified.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('index') }}" class="btn btn-maha-primary px-4 py-2">
+                <i class="fa-solid fa-house me-2"></i> Return to Homepage
+            </a>
+            <a href="{{ url_for('contact') }}" class="btn btn-maha-outline px-4 py-2">
+                <i class="fa-solid fa-headset me-2"></i> Contact Support
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

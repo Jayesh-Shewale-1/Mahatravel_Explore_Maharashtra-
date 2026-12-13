@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}{{ destination.name }} – Trip Guide, Packages & Best Time to Visit | MahaTravel{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb Bar -->
+<div class="bg-light py-2 border-bottom">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('destinations') }}">Destinations</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('destinations', category=destination.category) }}">{{ destination.category }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ destination.name }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Hero Details Banner -->
+<section class="position-relative text-white py-5" style="background: linear-gradient(135deg, rgba(13, 71, 161, 0.90) 0%, rgba(10, 56, 128, 0.82) 50%, rgba(230, 81, 0, 0.85) 100%), url('{{ destination.image }}') center/cover no-repeat;">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="category-pill category-{{ destination.category.replace(' ', '-') }} mb-3">
+                    {% if destination.category == 'Fort' %}<i class="fa-solid fa-chess-rook"></i>
+                    {% elif destination.category == 'Temple' %}<i class="fa-solid fa-place-of-worship"></i>
+                    {% elif destination.category == 'Hill Station' %}<i class="fa-solid fa-cloud-sun"></i>
+                    {% elif destination.category == 'Beach' %}<i class="fa-solid fa-umbrella-beach"></i>
+                    {% elif destination.category == 'Caves' %}<i class="fa-solid fa-gem"></i>
+                    {% else %}<i class="fa-solid fa-city"></i>{% endif %}
+                    {{ destination.category }} of Maharashtra
+                </span>
+                <h1 class="display-4 fw-bold text-white mb-2">{{ destination.name }}</h1>
+                <p class="fs-5 text-white opacity-90 mb-4">
+                    <i class="fa-solid fa-location-dot text-warning me-2"></i> {{ destination.location }}
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#packages-section" class="btn btn-maha-primary btn-lg">
+                        <i class="fa-solid fa-suitcase-rolling me-2"></i> View Available Packages
+                    </a>
+                    <a href="{{ url_for('book', dest_id=destination.id) }}" class="btn btn-maha-white btn-lg">
+                        <i class="fa-solid fa-ticket me-2"></i> Book This Trip
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Key Metrics Card -->
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="card border-0 rounded-4 shadow-lg p-4 bg-white text-dark">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2 text-primary">
+                        <i class="fa-solid fa-circle-info text-warning me-2"></i> Trip Highlights
+                    </h5>
+                    
+                    <div class="mb-3 d-flex align-items-center justify-content-between">
+                        <span class="text-muted"><i class="fa-solid fa-tag text-success me-2"></i> Estimated Cost</span>
+                        <span class="fw-bold fs-5 text-primary">₹{{ "{:,.0f}".format(destination.estimated_price) }} <small class="text-muted fs-6">/ person</small></span>
+                    </div>
+
+                    <div class="mb-3 d-flex align-items-center justify-content-between">
+                        <span class="text-muted"><i class="fa-regular fa-clock text-warning me-2"></i> Ideal Duration</span>
+                        <span class="fw-semibold">{{ destination.duration_hint }}</span>
+                    </div>
+
+                    <div class="mb-3 d-flex align-items-center justify-content-between">
+                        <span class="text-muted"><i class="fa-solid fa-calendar-check text-primary me-2"></i> Best Season</span>
+                        <span class="fw-semibold text-end">{{ destination.best_time_to_visit }}</span>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="text-muted"><i class="fa-solid fa-shield-halved text-success me-2"></i> Tour Safety</span>
+                        <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-2 rounded-pill">100% Certified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Content Section -->
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Main Column -->
+        <div class="col-lg-8">
+            <!-- Full Overview -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5 bg-white">
+                <h3 class="fw-bold mb-3 text-dark">
+                    <i class="fa-solid fa-book-open-reader text-warning me-2"></i> About {{ destination.name }}
+                </h3>
+                <p class="fs-6 text-secondary lh-lg mb-4">
+                    {{ destination.description }}
+                </p>
+
+                {% if destination.highlights %}
+                <h4 class="fw-bold fs-5 mb-3 text-dark">
+                    <i class="fa-solid fa-star text-warning me-2"></i> Key Attractions & Landmarks
+                </h4>
+                <div class="row g-2 mb-4">
+                    {% for h in destination.highlights.split(',') %}
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-primary"></i>
+                            <span class="fw-semibold text-dark">{{ h.strip() }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Travel Tips / Advice -->
+                <div class="p-4 rounded-3" style="background-color: #fff8e1; border-left: 4px solid #f57c00;">
+                    <h5 class="fw-bold text-dark mb-2">
+                        <i class="fa-solid fa-lightbulb text-warning me-2"></i> Travel Tips from MahaTravel Experts
+                    </h5>
+                    <ul class="mb-0 text-secondary small lh-lg">
+                        <li><strong>Connectivity:</strong> Accessible via Maharashtra State Transport (MSRTC) buses and private AC cabs from Pune or Mumbai.</li>
+                        <li><strong>Packing Essentials:</strong> Good grip trekking shoes for forts; modest traditional clothing for temple visits; light woollens in winter.</li>
+                        <li><strong>Local Flavors:</strong> Don't miss authentic rural Maharashtrian dishes like Pithla-Bhakri, Kanda Bhajji, and regional sweets nearby.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Available Tour Packages Section -->
+            <div id="packages-section" class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <span class="category-pill category-Temple mb-1">Tailored Options</span>
+                        <h3 class="fw-bold mb-0">Tour Packages for {{ destination.name }}</h3>
+                    </div>
+                    <span class="badge bg-primary px-3 py-2 rounded-pill">{{ packages|length }} Packages Available</span>
+                </div>
+
+                <div class="row g-4">
+                    {% for pkg in packages %}
+                    <div class="col-md-6">
+                        <div class="package-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="package-type-badge">{{ pkg.package_type }}</span>
+                                <span class="badge bg-light text-dark border px-3 py-2 rounded-pill font-monospace">
+                                    <i class="fa-regular fa-clock text-primary me-1"></i> {{ pkg.duration }}
+                                </span>
+                            </div>
+
+                            <h4 class="fs-5 fw-bold mb-2">{{ pkg.package_name }}</h4>
+                            <div class="package-price mb-3">
+                                ₹{{ "{:,.0f}".format(pkg.price) }} <span>/ person</span>
+                            </div>
+
+                            <div class="small fw-bold text-muted text-uppercase mb-2">Inclusions:</div>
+                            <ul class="package-inclusions-list mb-3">
+                                {% for inc in pkg.inclusions.split(',') %}
+                                <li><i class="fa-solid fa-circle-check"></i> {{ inc.strip() }}</li>
+                                {% endfor %}
+                            </ul>
+
+                            {% if pkg.highlights %}
+                            <div class="p-2 mb-3 rounded-2 bg-light border small text-muted">
+                                <i class="fa-solid fa-sparkles text-warning me-1"></i> <strong>Experience:</strong> {{ pkg.highlights }}
+                            </div>
+                            {% endif %}
+
+                            <div class="mt-auto">
+                                <a href="{{ url_for('book', dest_id=destination.id, package_id=pkg.id) }}" class="btn btn-maha-primary w-100 py-2">
+                                    <i class="fa-solid fa-ticket me-1"></i> Book This Package
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Column -->
+        <div class="col-lg-4">
+            <!-- Booking CTA Widget -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white text-center">
+                <div class="p-3 rounded-circle bg-warning bg-opacity-10 text-warning mx-auto mb-3" style="width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 1.75rem;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h4 class="fw-bold mb-2">Plan Your Visit</h4>
+                <p class="text-muted small mb-4">
+                    Book early to secure VIP darshan tickets, ASI certified guides, and boutique stays.
+                </p>
+                <a href="{{ url_for('book', dest_id=destination.id) }}" class="btn btn-maha-primary w-100 py-3 mb-2">
+                    <i class="fa-solid fa-ticket me-2"></i> Book Online Now
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-secondary w-100 py-2 btn-sm rounded-pill">
+                    <i class="fa-solid fa-headset me-1"></i> Speak with an Expert
+                </a>
+            </div>
+
+            <!-- Need Custom Tour / Group Booking -->
+            <div class="card border-0 rounded-4 p-4 mb-4 text-white" style="background: linear-gradient(135deg, #0d47a1, #1565c0);">
+                <h5 class="fw-bold mb-2 text-white"><i class="fa-solid fa-users-gear text-warning me-2"></i> Group / Corporate Trip?</h5>
+                <p class="small text-white opacity-90 mb-3">
+                    Traveling with school batches, college groups, or corporate teams? We customize routes, food catering, and bus transport with special group discounts.
+                </p>
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-phone text-warning fs-5"></i>
+                    <div>
+                        <div class="small opacity-75">Direct Group Helpline</div>
+                        <div class="fw-bold">+91 8767626567</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Similar Destinations -->
+            {% if similar_destinations %}
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h5 class="fw-bold mb-3 border-bottom pb-2">
+                    <i class="fa-solid fa-compass text-primary me-2"></i> Similar {{ destination.category }}s
+                </h5>
+                <div class="d-flex flex-column gap-3">
+                    {% for sim in similar_destinations %}
+                    <a href="{{ url_for('destination_details', dest_id=sim.id) }}" class="text-decoration-none text-dark d-flex align-items-center gap-3 p-2 rounded-3 hover-bg-light transition">
+                        <img src="{{ sim.image }}" alt="{{ sim.name }}" class="rounded-3" style="width: 70px; height: 60px; object-fit: cover;" onerror="this.onerror=null;this.src='/static/images/default.jpg';">
+                        <div>
+                            <div class="fw-bold mb-0 text-truncate" style="max-width: 180px;">{{ sim.name }}</div>
+                            <span class="small text-muted">{{ sim.location }}</span>
+                            <div class="small text-primary fw-semibold">From ₹{{ "{:,.0f}".format(sim.estimated_price) }}</div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1049 @@
+/* ============================================================
+   MahaTravel – Explore Maharashtra
+   Main Stylesheet (Blue, White, and Orange Theme)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Brand Theme Colors */
+    --primary-blue: #0d47a1;
+    --primary-blue-dark: #0a3880;
+    --primary-blue-light: #1976d2;
+    --primary-blue-subtle: #e3f2fd;
+    
+    --brand-orange: #f57c00;
+    --brand-orange-dark: #e65100;
+    --brand-orange-light: #ff9800;
+    --brand-orange-subtle: #fff3e0;
+
+    --bg-light: #f8fafc;
+    --bg-card: #ffffff;
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --text-secondary: #334155;
+    
+    --border-color: #e2e8f0;
+    --border-focus: #f57c00;
+
+    --success-green: #10b981;
+    --warning-yellow: #f59e0b;
+    --danger-red: #ef4444;
+
+    /* Shadow tokens */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+    --shadow-hover: 0 16px 36px rgba(13, 71, 161, 0.14);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+}
+
+/* Base Reset & Typography */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-blue-light);
+    transition: all 0.25s ease;
+}
+
+a:hover {
+    color: var(--brand-orange);
+}
+
+/* ============================================================
+   Navigation Bar
+   ============================================================ */
+.navbar-mahatravel {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 2px solid rgba(245, 124, 0, 0.15);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    padding: 0.75rem 0;
+    transition: all 0.3s ease;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+}
+
+.brand-logo .brand-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dark));
+    color: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 10px rgba(245, 124, 0, 0.35);
+}
+
+.brand-logo .brand-text-orange {
+    color: var(--brand-orange);
+}
+
+.brand-tagline {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: block;
+    line-height: 1;
+}
+
+.nav-link {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-secondary) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-sm);
+    transition: all 0.25s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--brand-orange) !important;
+    background-color: var(--brand-orange-subtle);
+}
+
+.nav-cta-btn {
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dark));
+    color: #fff !important;
+    font-weight: 600;
+    padding: 0.55rem 1.35rem !important;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(245, 124, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 124, 0, 0.4);
+    background: linear-gradient(135deg, var(--brand-orange-light), var(--brand-orange));
+    color: #fff !important;
+}
+
+.admin-badge {
+    background-color: var(--primary-blue-subtle);
+    color: var(--primary-blue);
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+/* ============================================================
+   Buttons & Badges
+   ============================================================ */
+.btn-maha-primary {
+    background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dark));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.7rem 1.6rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 14px rgba(245, 124, 0, 0.32);
+    transition: all 0.25s ease;
+}
+
+.btn-maha-primary:hover {
+    background: linear-gradient(135deg, var(--brand-orange-light), var(--brand-orange));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(245, 124, 0, 0.45);
+    color: #fff;
+}
+
+.btn-maha-blue {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.7rem 1.6rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 14px rgba(13, 71, 161, 0.3);
+    transition: all 0.25s ease;
+}
+
+.btn-maha-blue:hover {
+    background: linear-gradient(135deg, var(--primary-blue-light), var(--primary-blue));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(13, 71, 161, 0.42);
+    color: #fff;
+}
+
+.btn-maha-outline {
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: 600;
+    padding: 0.65rem 1.5rem;
+    border-radius: 50px;
+    transition: all 0.25s ease;
+}
+
+.btn-maha-outline:hover {
+    background-color: var(--primary-blue);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-maha-white {
+    background: #ffffff;
+    border: none;
+    color: var(--primary-blue);
+    font-weight: 700;
+    padding: 0.75rem 1.8rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: all 0.25s ease;
+}
+
+.btn-maha-white:hover {
+    background: var(--brand-orange-subtle);
+    color: var(--brand-orange-dark);
+    transform: translateY(-2px);
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.category-Fort {
+    background-color: #fff1e6;
+    color: #c05621;
+    border: 1px solid #fbd38d;
+}
+
+.category-Temple {
+    background-color: #fefcbf;
+    color: #975a16;
+    border: 1px solid #faf089;
+}
+
+.category-Hill-Station, .category-Hill_Station {
+    background-color: #e6fffa;
+    color: #234e52;
+    border: 1px solid #81e6d9;
+}
+
+.category-City {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+    border: 1px solid #bee3f8;
+}
+
+.category-Beach {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #7dd3fc;
+}
+
+.category-Caves {
+    background-color: #f3e8ff;
+    color: #6b21a8;
+    border: 1px solid #d8b4fe;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-Pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-Confirmed {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-Completed {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.status-Cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* ============================================================
+   Hero Section
+   ============================================================ */
+.hero-section {
+    position: relative;
+    min-height: 85vh;
+    background: linear-gradient(135deg, rgba(13, 71, 161, 0.88) 0%, rgba(10, 56, 128, 0.82) 50%, rgba(230, 81, 0, 0.72) 100%),
+                url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: #ffffff;
+    padding: 5rem 0 6rem 0;
+    overflow: hidden;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(to top, var(--bg-light), transparent);
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 7px 18px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    color: #ffffff;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title span {
+    color: #ffb74d;
+    background: linear-gradient(120deg, #ffb74d, #ffa726);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 2.25rem;
+    max-width: 680px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Hero Search Box Card */
+.hero-search-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    margin-top: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.hero-search-card .form-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+}
+
+.hero-search-card .form-control,
+.hero-search-card .form-select {
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.hero-search-card .form-control:focus,
+.hero-search-card .form-select:focus {
+    border-color: var(--brand-orange);
+    box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.2);
+}
+
+/* ============================================================
+   Category Showcase Carousel/Grid
+   ============================================================ */
+.category-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: block;
+    color: var(--text-dark);
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--brand-orange);
+    color: var(--brand-orange-dark);
+}
+
+.category-icon-box {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 1rem auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon-box {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* ============================================================
+   Destination Cards
+   ============================================================ */
+.destination-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(245, 124, 0, 0.4);
+}
+
+.card-img-wrapper {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background-color: #e2e8f0;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.destination-card:hover .card-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.card-badge-top-left {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+}
+
+.card-price-top-right {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    background: rgba(13, 71, 161, 0.88);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.destination-card .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.destination-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--text-dark);
+}
+
+.destination-location {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.destination-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+}
+
+.destination-meta-row {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.destination-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 1rem;
+}
+
+/* ============================================================
+   Package Cards
+   ============================================================ */
+.package-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    padding: 1.75rem;
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.package-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--brand-orange);
+    box-shadow: var(--shadow-hover);
+}
+
+.package-type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--brand-orange-subtle);
+    color: var(--brand-orange-dark);
+}
+
+.package-price {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    line-height: 1;
+}
+
+.package-price span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.package-inclusions-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0;
+    flex-grow: 1;
+}
+
+.package-inclusions-list li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.package-inclusions-list li i {
+    color: var(--success-green);
+    font-size: 0.85rem;
+}
+
+/* ============================================================
+   Stats Counter Banner
+   ============================================================ */
+.stats-banner {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+    color: #ffffff;
+    padding: 3.5rem 0;
+    position: relative;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    margin: 3rem 0;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+}
+
+.stat-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: #ffb74d;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+/* ============================================================
+   Why Choose Us Section
+   ============================================================ */
+.feature-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-blue-light);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-blue-subtle), #ffffff);
+    color: var(--primary-blue);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(13, 71, 161, 0.12);
+}
+
+/* ============================================================
+   Testimonials
+   ============================================================ */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-rating {
+    color: #f59e0b;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--brand-orange);
+}
+
+/* ============================================================
+   Booking Page & Ticket Voucher
+   ============================================================ */
+.booking-summary-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--border-color);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 90px;
+}
+
+.price-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.price-breakdown-row.total {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-blue);
+    border-top: 2px dashed var(--border-color);
+    padding-top: 1rem;
+    margin-top: 1rem;
+}
+
+/* Ticket Confirmation Voucher */
+.ticket-voucher {
+    background: #ffffff;
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    position: relative;
+}
+
+.ticket-header {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+    color: #ffffff;
+    padding: 2rem 2.5rem;
+    position: relative;
+}
+
+.ticket-header::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: radial-gradient(circle, transparent 15px, #ffffff 16px);
+    background-size: 30px 30px;
+    background-position: -15px 0;
+}
+
+.ticket-body {
+    padding: 3rem 2.5rem;
+}
+
+.ticket-ref-box {
+    background-color: var(--brand-orange-subtle);
+    border: 1.5px dashed var(--brand-orange);
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    display: inline-block;
+    font-family: monospace;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--brand-orange-dark);
+    letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   Admin Dashboard
+   ============================================================ */
+.admin-sidebar {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    transition: all 0.25s ease;
+}
+
+.admin-nav-item:hover, .admin-nav-item.active {
+    background-color: var(--primary-blue-subtle);
+    color: var(--primary-blue);
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: transform 0.25s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.admin-stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Table styling */
+.custom-table {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.custom-table th {
+    background-color: #f1f5f9;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    font-weight: 700;
+    padding: 14px 18px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.custom-table td {
+    padding: 14px 18px;
+    vertical-align: middle;
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer-mahatravel {
+    background-color: #0b1528;
+    color: #94a3b8;
+    padding: 4.5rem 0 2rem 0;
+    border-top: 4px solid var(--brand-orange);
+    position: relative;
+    margin-top: 5rem;
+}
+
+.footer-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 32px;
+    height: 3px;
+    background-color: var(--brand-orange);
+    border-radius: 2px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #ffb74d;
+    transform: translateX(4px);
+}
+
+.social-circle-btn {
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    margin-right: 8px;
+    transition: all 0.25s ease;
+}
+
+.social-circle-btn:hover {
+    background-color: var(--brand-orange);
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.88rem;
+}
+
+/* ============================================================
+   Print Layout (@media print)
+   ============================================================ */
+@media print {
+    .navbar-mahatravel,
+    .footer-mahatravel,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+
+    body, main {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .ticket-voucher {
+        border: 2px solid #000000 !important;
+        box-shadow: none !important;
+        width: 100% !important;
+    }
+
+    .ticket-header {
+        background: #0d47a1 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* ============================================================
+   Responsive Utilities
+   ============================================================ */
+@media (max-width: 991px) {
+    .hero-title {
+        font-size: 2.6rem;
+    }
+    .booking-summary-card {
+        position: static;
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    .hero-subtitle {
+        font-size: 1.05rem;
+    }
+    .destination-actions {
+        grid-template-columns: 1fr;
+    }
+    .ticket-header, .ticket-body {
+        padding: 1.5rem;
+    }
+}

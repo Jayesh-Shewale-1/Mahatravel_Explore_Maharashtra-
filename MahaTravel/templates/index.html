@@ -1,0 +1,470 @@
+{% extends "base.html" %}
+
+{% block title %}MahaTravel – Discover the Beauty of Maharashtra | Tours, Forts, Temples & Hill Stations{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     1. HERO SECTION
+     ============================================================ -->
+<section class="hero-section">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center justify-content-between">
+            <div class="col-lg-7 col-md-10">
+                <div class="hero-badge">
+                    <i class="fa-solid fa-flag text-warning"></i> Chhatrapati Shivaji Maharaj Heritage & Nature
+                </div>
+                <h1 class="hero-title">
+                    Discover the Beauty of <span>Maharashtra</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Explore forts, temples, beaches, mountains and unforgettable destinations across the vibrant heart of India.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('destinations') }}" class="btn btn-maha-primary btn-lg">
+                        <i class="fa-solid fa-compass me-2"></i> Explore All Destinations
+                    </a>
+                    <a href="{{ url_for('packages') }}" class="btn btn-maha-white btn-lg">
+                        <i class="fa-solid fa-suitcase me-2"></i> View Tour Packages
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Search Card on Hero -->
+            <div class="col-lg-5 col-md-10 mt-5 mt-lg-0">
+                <div class="hero-search-card">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="p-2 rounded-circle bg-primary bg-opacity-10 text-primary">
+                            <i class="fa-solid fa-magnifying-glass fs-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0 fs-5 fw-bold text-dark">Plan Your Dream Trip</h4>
+                            <span class="small text-muted">Instant destination search & price filter</span>
+                        </div>
+                    </div>
+
+                    <form action="{{ url_for('destinations') }}" method="GET">
+                        <!-- Destination name search -->
+                        <div class="mb-3">
+                            <label class="form-label" for="search_input"><i class="fa-solid fa-location-dot text-primary me-1"></i> Destination Name</label>
+                            <input type="text" name="search" id="search_input" class="form-control" placeholder="e.g. Raigad, Mahabaleshwar, Shirdi...">
+                        </div>
+
+                        <!-- Category Selector -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label" for="category_select"><i class="fa-solid fa-layer-group text-warning me-1"></i> Category</label>
+                                <select name="category" id="category_select" class="form-select">
+                                    <option value="All">All Categories</option>
+                                    <option value="Fort">Historical Forts</option>
+                                    <option value="Temple">Religious Places</option>
+                                    <option value="Hill Station">Hill Stations</option>
+                                    <option value="Beach">Coastal Beaches</option>
+                                    <option value="Caves">UNESCO Caves</option>
+                                    <option value="City">Heritage Cities</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label" for="budget_select"><i class="fa-solid fa-indian-rupee-sign text-success me-1"></i> Max Budget</label>
+                                <select name="budget" id="budget_select" class="form-select">
+                                    <option value="">Any Budget</option>
+                                    <option value="3000">Under ₹3,000</option>
+                                    <option value="5000">Under ₹5,000</option>
+                                    <option value="8000">Under ₹8,000</option>
+                                    <option value="12000">Under ₹12,000</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sort Order -->
+                        <div class="mb-4">
+                            <label class="form-label" for="sort_select"><i class="fa-solid fa-arrow-down-short-wide text-secondary me-1"></i> Sort By</label>
+                            <select name="sort" id="sort_select" class="form-select">
+                                <option value="default">Recommended</option>
+                                <option value="price_low">Price: Low to High</option>
+                                <option value="price_high">Price: High to Low</option>
+                                <option value="name_asc">Name: A to Z</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-maha-primary w-100 py-3 fs-6">
+                            <i class="fa-solid fa-magnifying-glass me-2"></i> Find Destinations
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     2. MAHARASHTRA CATEGORY PILLARS
+     ============================================================ -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="category-pill category-Fort mb-2">Explore By Experience</span>
+            <h2 class="display-6 fw-bold">Diverse Landscapes of Maharashtra</h2>
+            <p class="text-muted mx-auto" style="max-width: 650px;">
+                From the impregnable mountain bastions of Shivaji Maharaj to the serene coastal beaches of Konkan, Maharashtra offers unmatched diversity.
+            </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <!-- Forts -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{{ url_for('destinations', category='Fort') }}" class="category-card">
+                    <div class="category-icon-box" style="background-color: #fff1e6; color: #c05621;">
+                        <i class="fa-solid fa-chess-rook"></i>
+                    </div>
+                    <h5 class="fs-6 fw-bold mb-1">Historic Forts</h5>
+                    <span class="small text-muted">5 Iconic Citadels</span>
+                </a>
+            </div>
+
+            <!-- Temples -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{{ url_for('destinations', category='Temple') }}" class="category-card">
+                    <div class="category-icon-box" style="background-color: #fefcbf; color: #975a16;">
+                        <i class="fa-solid fa-place-of-worship"></i>
+                    </div>
+                    <h5 class="fs-6 fw-bold mb-1">Holy Temples</h5>
+                    <span class="small text-muted">Jyotirlingas & Shirdi</span>
+                </a>
+            </div>
+
+            <!-- Hill Stations -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{{ url_for('destinations', category='Hill Station') }}" class="category-card">
+                    <div class="category-icon-box" style="background-color: #e6fffa; color: #234e52;">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </div>
+                    <h5 class="fs-6 fw-bold mb-1">Hill Stations</h5>
+                    <span class="small text-muted">Sahyadri Retreats</span>
+                </a>
+            </div>
+
+            <!-- Beaches -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{{ url_for('destinations', category='Beach') }}" class="category-card">
+                    <div class="category-icon-box" style="background-color: #e0f2fe; color: #0369a1;">
+                        <i class="fa-solid fa-umbrella-beach"></i>
+                    </div>
+                    <h5 class="fs-6 fw-bold mb-1">Coastal Beaches</h5>
+                    <span class="small text-muted">Konkan Waves</span>
+                </a>
+            </div>
+
+            <!-- UNESCO Caves -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{{ url_for('destinations', category='Caves') }}" class="category-card">
+                    <div class="category-icon-box" style="background-color: #f3e8ff; color: #6b21a8;">
+                        <i class="fa-solid fa-gem"></i>
+                    </div>
+                    <h5 class="fs-6 fw-bold mb-1">Ancient Caves</h5>
+                    <span class="small text-muted">Ajanta & Ellora</span>
+                </a>
+            </div>
+
+            <!-- Heritage Cities -->
+            <div class="col-lg-2 col-md-4 col-6">
+                <a href="{{ url_for('destinations', category='City') }}" class="category-card">
+                    <div class="category-icon-box" style="background-color: #ebf8ff; color: #2b6cb0;">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h5 class="fs-6 fw-bold mb-1">Heritage Cities</h5>
+                    <span class="small text-muted">Mumbai, Pune, Nashik</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     3. POPULAR DESTINATIONS
+     ============================================================ -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div>
+                <span class="category-pill category-Fort mb-2"><i class="fa-solid fa-fire text-danger"></i> Trending Places</span>
+                <h2 class="display-6 fw-bold">Popular Tourist Destinations</h2>
+                <p class="text-muted mb-0">Handpicked attractions highly rated by thousands of travelers</p>
+            </div>
+            <a href="{{ url_for('destinations') }}" class="btn btn-maha-outline mt-3 mt-md-0">
+                View All 18 Destinations <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for dest in featured_destinations %}
+            <div class="col-lg-4 col-md-6">
+                <div class="destination-card">
+                    <div class="card-img-wrapper">
+                        <img src="{{ dest.image }}" alt="{{ dest.name }}" onerror="this.onerror=null;this.src='/static/images/default.jpg';">
+                        <span class="card-badge-top-left category-pill category-{{ dest.category.replace(' ', '-') }}">
+                            {% if dest.category == 'Fort' %}<i class="fa-solid fa-chess-rook"></i>
+                            {% elif dest.category == 'Temple' %}<i class="fa-solid fa-place-of-worship"></i>
+                            {% elif dest.category == 'Hill Station' %}<i class="fa-solid fa-cloud-sun"></i>
+                            {% elif dest.category == 'Beach' %}<i class="fa-solid fa-umbrella-beach"></i>
+                            {% elif dest.category == 'Caves' %}<i class="fa-solid fa-gem"></i>
+                            {% else %}<i class="fa-solid fa-city"></i>{% endif %}
+                            {{ dest.category }}
+                        </span>
+                        <span class="card-price-top-right">
+                            From ₹{{ "{:,.0f}".format(dest.estimated_price) }}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="destination-title">{{ dest.name }}</h4>
+                        <div class="destination-location">
+                            <i class="fa-solid fa-location-dot text-danger"></i> {{ dest.location }}
+                        </div>
+                        <p class="destination-desc">{{ dest.description }}</p>
+                        
+                        <div class="destination-meta-row">
+                            <span><i class="fa-solid fa-calendar-days text-primary me-1"></i> {{ dest.best_time_to_visit.split('(')[0].strip() }}</span>
+                            <span><i class="fa-solid fa-clock text-warning me-1"></i> {{ dest.duration_hint }}</span>
+                        </div>
+
+                        <div class="destination-actions">
+                            <a href="{{ url_for('destination_details', dest_id=dest.id) }}" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold py-2">
+                                <i class="fa-regular fa-eye me-1"></i> Details
+                            </a>
+                            <a href="{{ url_for('book', dest_id=dest.id) }}" class="btn btn-maha-primary btn-sm rounded-pill py-2">
+                                <i class="fa-solid fa-ticket me-1"></i> Book Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     4. STATS COUNTER BANNER
+     ============================================================ -->
+<div class="container">
+    <div class="stats-banner">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">18+</div>
+                    <div class="stat-label">Iconic Destinations</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">36+</div>
+                    <div class="stat-label">Tailored Tour Packages</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">{{ "{:,}".format(stats.bookings) }}+</div>
+                    <div class="stat-label">Happy Travelers Guided</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number">{{ stats.rating }}</div>
+                    <div class="stat-label">Customer Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     5. FEATURED TRAVEL PACKAGES
+     ============================================================ -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+            <div>
+                <span class="category-pill category-Temple mb-2"><i class="fa-solid fa-star text-warning"></i> Curated Itineraries</span>
+                <h2 class="display-6 fw-bold">Featured Travel Packages</h2>
+                <p class="text-muted mb-0">Complete end-to-end holiday experiences with hotel stays, AC transport, and expert guides.</p>
+            </div>
+            <a href="{{ url_for('packages') }}" class="btn btn-maha-outline mt-3 mt-md-0">
+                Explore All Packages <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            {% for pkg in featured_packages %}
+            <div class="col-lg-4 col-md-6">
+                <div class="package-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="package-type-badge">{{ pkg.package_type }} Package</span>
+                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill font-monospace">
+                            <i class="fa-regular fa-clock text-primary me-1"></i> {{ pkg.duration }}
+                        </span>
+                    </div>
+
+                    <h4 class="fs-5 fw-bold mb-1">{{ pkg.package_name }}</h4>
+                    <div class="small text-muted mb-3">
+                        <i class="fa-solid fa-map-pin text-danger me-1"></i> {{ pkg.destination_name }} &bull; {{ pkg.destination_location }}
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="package-price">
+                            ₹{{ "{:,.0f}".format(pkg.price) }} <span>/ person</span>
+                        </div>
+                    </div>
+
+                    <ul class="package-inclusions-list">
+                        {% for inc in pkg.inclusions.split(',')[:4] %}
+                        <li><i class="fa-solid fa-circle-check"></i> {{ inc.strip() }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if pkg.highlights %}
+                    <div class="p-2 mb-3 rounded-2 bg-light border small text-muted">
+                        <i class="fa-solid fa-wand-magic-sparkles text-warning me-1"></i> <strong>Highlight:</strong> {{ pkg.highlights }}
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-auto">
+                        <a href="{{ url_for('book', dest_id=pkg.destination_id, package_id=pkg.id) }}" class="btn btn-maha-primary w-100 py-2">
+                            <i class="fa-solid fa-ticket me-1"></i> Book This Package
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     6. WHY CHOOSE MAHATRAVEL
+     ============================================================ -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="category-pill category-Fort mb-2">Our Quality Promise</span>
+            <h2 class="display-6 fw-bold">Why Travel With MahaTravel?</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                We are Maharashtra tourism specialists dedicated to bringing you authentic, safe, and memorable journeys.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Certified Historians & Guides</h5>
+                    <p class="small text-muted mb-0">
+                        ASI-approved historians and local Sahyadri mountaineers bring the rich Maratha history alive with captivating storytelling.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="fa-solid fa-van-shuttle"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Sanitized AC Fleet & Stays</h5>
+                    <p class="small text-muted mb-0">
+                        Comfortable AC cabs and handpicked verified heritage resorts, jungle cottages, and farmstays with strict safety standards.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">Best Price & Zero Hidden Costs</h5>
+                    <p class="small text-muted mb-0">
+                        Transparent package rates with all inclusions, monument tickets, and GST clearly specified upfront. No surprises!
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="feature-card text-center">
+                    <div class="feature-icon-wrapper mx-auto">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">24/7 Marathi & Multi-lingual Help</h5>
+                    <p class="small text-muted mb-0">
+                        Our Pune and Mumbai support desks provide friendly assistance in Marathi, Hindi, and English throughout your expedition.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     7. CUSTOMER TESTIMONIALS
+     ============================================================ -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="category-pill category-Temple mb-2">Real Stories</span>
+            <h2 class="display-6 fw-bold">Loved by Travelers Across Maharashtra</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Read genuine reviews from families, solo travelers, and trek enthusiasts who explored with us.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for t in testimonials %}
+            <div class="col-lg-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        {% for i in range(t.rating) %}
+                        <i class="fa-solid fa-star"></i>
+                        {% endfor %}
+                    </div>
+                    <p class="testimonial-text">
+                        "{{ t.comment }}"
+                    </p>
+                    <div class="testimonial-user">
+                        <img src="{{ t.avatar }}" alt="{{ t.name }}" class="testimonial-avatar" onerror="this.onerror=null;this.src='/static/images/default.jpg';">
+                        <div>
+                            <h6 class="fw-bold mb-0">{{ t.name }}</h6>
+                            <span class="small text-muted"><i class="fa-solid fa-location-dot text-danger me-1"></i> {{ t.location }}, Maharashtra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     8. CTA BANNER / CONTACT TEASER
+     ============================================================ -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="p-5 rounded-4 position-relative overflow-hidden" style="background: linear-gradient(135deg, #0d47a1 0%, #e65100 100%); color: #fff;">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-6 fw-bold text-white mb-2">Ready to Experience Maharashtra's Magic?</h2>
+                    <p class="lead text-white opacity-90 mb-0">
+                        Whether you seek a misty trek to Raigad, sacred blessings at Shirdi, or seaside tranquility at Alibaug, we have your perfect holiday planned.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <a href="{{ url_for('book') }}" class="btn btn-maha-white btn-lg px-4 py-3">
+                        <i class="fa-solid fa-ticket me-2"></i> Book Your Trip Online
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

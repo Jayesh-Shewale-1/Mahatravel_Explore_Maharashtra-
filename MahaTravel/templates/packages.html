@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Maharashtra Tour Packages – All Inclusive Holiday & Heritage Tours | MahaTravel{% endblock %}
+
+{% block content %}
+<!-- Page Header Banner -->
+<div class="py-5" style="background: linear-gradient(135deg, rgba(13, 71, 161, 0.92), rgba(230, 81, 0, 0.85)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color: #fff;">
+    <div class="container text-center py-4">
+        <span class="category-pill category-Temple mb-2"><i class="fa-solid fa-suitcase-rolling me-1"></i> Tailor-Made Holidays</span>
+        <h1 class="display-5 fw-bold text-white mb-2">Curated Maharashtra Tour Packages</h1>
+        <p class="lead text-white opacity-90 mx-auto" style="max-width: 680px;">
+            Choose from authentic fort treks, spiritual yatra circuits, romantic hill station getaways, and pristine beach vacations with stays, meals, and certified guides.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Category Filter Bar -->
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">
+        <a href="{{ url_for('packages') }}" class="btn rounded-pill px-4 py-2 {% if not selected_category or selected_category == 'All' %}btn-maha-primary{% else %}btn-outline-secondary bg-white{% endif %}">
+            All Packages
+        </a>
+        <a href="{{ url_for('packages', category='Fort') }}" class="btn rounded-pill px-3 py-2 {% if selected_category == 'Fort' %}btn-warning text-dark fw-bold{% else %}btn-outline-secondary bg-white{% endif %}">
+            🏰 Fort Treks
+        </a>
+        <a href="{{ url_for('packages', category='Temple') }}" class="btn rounded-pill px-3 py-2 {% if selected_category == 'Temple' %}btn-warning text-dark fw-bold{% else %}btn-outline-secondary bg-white{% endif %}">
+            🛕 Temple Pilgrimages
+        </a>
+        <a href="{{ url_for('packages', category='Hill Station') }}" class="btn rounded-pill px-3 py-2 {% if selected_category == 'Hill Station' %}btn-success text-white fw-bold{% else %}btn-outline-secondary bg-white{% endif %}">
+            ⛰️ Hill Station Escapes
+        </a>
+        <a href="{{ url_for('packages', category='Beach') }}" class="btn rounded-pill px-3 py-2 {% if selected_category == 'Beach' %}btn-info text-white fw-bold{% else %}btn-outline-secondary bg-white{% endif %}">
+            🏖️ Coastal Beach Tours
+        </a>
+        <a href="{{ url_for('packages', category='Caves') }}" class="btn rounded-pill px-3 py-2 {% if selected_category == 'Caves' %}btn-primary text-white fw-bold{% else %}btn-outline-secondary bg-white{% endif %}">
+            🗿 Ancient Caves
+        </a>
+    </div>
+
+    <!-- Packages Grid -->
+    <div class="row g-4">
+        {% for pkg in packages %}
+        <div class="col-lg-4 col-md-6">
+            <div class="package-card">
+                <!-- Image Header -->
+                <div class="position-relative rounded-3 overflow-hidden mb-3" style="height: 180px;">
+                    <img src="{{ pkg.destination_image }}" alt="{{ pkg.destination_name }}" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null;this.src='/static/images/default.jpg';">
+                    <span class="position-absolute top-0 start-0 m-2 category-pill category-{{ pkg.destination_category.replace(' ', '-') }}">
+                        {{ pkg.destination_category }}
+                    </span>
+                    <span class="position-absolute top-0 end-0 m-2 badge bg-dark bg-opacity-75 px-3 py-2 rounded-pill font-monospace text-white">
+                        <i class="fa-regular fa-clock me-1 text-warning"></i> {{ pkg.duration }}
+                    </span>
+                </div>
+
+                <div class="small text-muted mb-1">
+                    <i class="fa-solid fa-location-dot text-danger me-1"></i> {{ pkg.destination_name }} &bull; {{ pkg.destination_location }}
+                </div>
+                <h4 class="fs-5 fw-bold mb-2">{{ pkg.package_name }}</h4>
+
+                <div class="package-price mb-3">
+                    ₹{{ "{:,.0f}".format(pkg.price) }} <span>/ person</span>
+                </div>
+
+                <div class="small fw-bold text-muted text-uppercase mb-2">Package Inclusions:</div>
+                <ul class="package-inclusions-list mb-3">
+                    {% for inc in pkg.inclusions.split(',') %}
+                    <li><i class="fa-solid fa-circle-check"></i> {{ inc.strip() }}</li>
+                    {% endfor %}
+                </ul>
+
+                {% if pkg.highlights %}
+                <div class="p-2 mb-3 rounded-2 bg-light border small text-muted">
+                    <i class="fa-solid fa-sparkles text-warning me-1"></i> <strong>Special:</strong> {{ pkg.highlights }}
+                </div>
+                {% endif %}
+
+                <div class="mt-auto">
+                    <a href="{{ url_for('book', dest_id=pkg.destination_id, package_id=pkg.id) }}" class="btn btn-maha-primary w-100 py-2">
+                        <i class="fa-solid fa-ticket me-1"></i> Book This Package
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

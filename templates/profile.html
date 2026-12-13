@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile – MahaTravel{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <!-- Profile Sidebar Card -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white">
+                <div class="mx-auto mb-3 position-relative" style="width: 90px; height: 90px;">
+                    <div class="w-100 h-100 rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center fs-1">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mb-1 text-dark">{{ user.name }}</h4>
+                <div class="text-muted small mb-3">{{ user.email }}</div>
+
+                <span class="badge {% if user.role == 'admin' %}bg-primary{% else %}bg-secondary{% endif %} rounded-pill px-3 py-2 text-uppercase mb-4">
+                    {{ user.role }} Account
+                </span>
+
+                <div class="p-3 rounded-3 bg-light border mb-4 text-start small">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Total Trips Booked:</span>
+                        <strong class="text-primary">{{ booking_count }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Registered On:</span>
+                        <strong class="text-dark">{{ user.created_at.split()[0] if user.created_at else 'Recent' }}</strong>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('my_bookings') }}" class="btn btn-maha-outline btn-sm py-2">
+                        <i class="fa-solid fa-calendar-check me-1"></i> View My Bookings
+                    </a>
+                    {% if user.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary btn-sm py-2">
+                        <i class="fa-solid fa-gauge-high me-1"></i> Admin Dashboard
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Forms Column -->
+        <div class="col-lg-8">
+            <!-- Edit Profile Details -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-4">
+                <h4 class="fw-bold mb-3 text-dark border-bottom pb-2">
+                    <i class="fa-solid fa-user-pen text-primary me-2"></i> Update Personal Information
+                </h4>
+
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <input type="hidden" name="action" value="update_info">
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-bold small text-muted text-uppercase">Full Name</label>
+                        <input type="text" name="name" id="name" class="form-control" value="{{ user.name }}" required>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small text-muted text-uppercase">Email Address (Read-only)</label>
+                            <input type="email" class="form-control bg-light" value="{{ user.email }}" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label fw-bold small text-muted text-uppercase">Mobile Number</label>
+                            <input type="tel" name="phone" id="phone" class="form-control" value="{{ user.phone or '' }}" placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-maha-primary px-4 py-2">
+                        <i class="fa-solid fa-floppy-disk me-1"></i> Save Profile
+                    </button>
+                </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <h4 class="fw-bold mb-3 text-dark border-bottom pb-2">
+                    <i class="fa-solid fa-key text-warning me-2"></i> Change Account Password
+                </h4>
+
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <input type="hidden" name="action" value="change_password">
+
+                    <div class="mb-3">
+                        <label for="old_password" class="form-label fw-bold small text-muted text-uppercase">Current Password</label>
+                        <input type="password" name="old_password" id="old_password" class="form-control" placeholder="Enter current password" required>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="new_password" class="form-label fw-bold small text-muted text-uppercase">New Password (Min 6 chars)</label>
+                            <input type="password" name="new_password" id="new_password" class="form-control" placeholder="New strong password" minlength="6" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="confirm_password" class="form-label fw-bold small text-muted text-uppercase">Confirm New Password</label>
+                            <input type="password" name="confirm_password" id="confirm_password" class="form-control" placeholder="Re-enter new password" minlength="6" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-outline-dark px-4 py-2 fw-semibold">
+                        <i class="fa-solid fa-shield-check me-1"></i> Update Password
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

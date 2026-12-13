@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Destination – Admin Console | MahaTravel{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+                <div class="p-4 text-white" style="background: linear-gradient(135deg, #0d47a1, #1565c0);">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-1">ADMIN ACTION</span>
+                            <h3 class="fw-bold mb-0 text-white">{{ action }} Tourist Destination</h3>
+                        </div>
+                        <a href="{{ url_for('admin_dashboard') }}#destinations" class="btn btn-outline-light btn-sm rounded-pill">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <form action="" method="POST">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-7">
+                                <label for="name" class="form-label fw-bold small text-muted text-uppercase">Destination Name *</label>
+                                <input type="text" name="name" id="name" class="form-control" value="{{ destination.name if destination else '' }}" placeholder="e.g. Torna Fort" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="category" class="form-label fw-bold small text-muted text-uppercase">Category *</label>
+                                <select name="category" id="category" class="form-select" required>
+                                    <option value="Fort" {% if destination and destination.category == 'Fort' %}selected{% endif %}>Fort</option>
+                                    <option value="Temple" {% if destination and destination.category == 'Temple' %}selected{% endif %}>Temple</option>
+                                    <option value="Hill Station" {% if destination and destination.category == 'Hill Station' %}selected{% endif %}>Hill Station</option>
+                                    <option value="Beach" {% if destination and destination.category == 'Beach' %}selected{% endif %}>Beach</option>
+                                    <option value="Caves" {% if destination and destination.category == 'Caves' %}selected{% endif %}>Caves</option>
+                                    <option value="City" {% if destination and destination.category == 'City' %}selected{% endif %}>City</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="location" class="form-label fw-bold small text-muted text-uppercase">Location / District *</label>
+                                <input type="text" name="location" id="location" class="form-control" value="{{ destination.location if destination else '' }}" placeholder="e.g. Velhe, Pune District" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="estimated_price" class="form-label fw-bold small text-muted text-uppercase">Est. Starting Price (₹) *</label>
+                                <input type="number" name="estimated_price" id="estimated_price" class="form-control" value="{{ destination.estimated_price if destination else '2500' }}" min="0" step="50" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="image" class="form-label fw-bold small text-muted text-uppercase">Image URL or Path</label>
+                            <input type="text" name="image" id="image" class="form-control" value="{{ destination.image if destination else '' }}" placeholder="https://images.unsplash.com/... or /static/images/your-file.jpg">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-bold small text-muted text-uppercase">Detailed Description *</label>
+                            <textarea name="description" id="description" rows="4" class="form-control" placeholder="Describe the history, significance, and atmosphere..." required>{{ destination.description if destination else '' }}</textarea>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="best_time_to_visit" class="form-label fw-bold small text-muted text-uppercase">Best Time to Visit</label>
+                                <input type="text" name="best_time_to_visit" id="best_time_to_visit" class="form-control" value="{{ destination.best_time_to_visit if destination else 'October to March' }}" placeholder="e.g. October to February">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="duration_hint" class="form-label fw-bold small text-muted text-uppercase">Recommended Duration</label>
+                                <input type="text" name="duration_hint" id="duration_hint" class="form-control" value="{{ destination.duration_hint if destination else '2 Days / 1 Night' }}" placeholder="e.g. 2 Days / 1 Night">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="highlights" class="form-label fw-bold small text-muted text-uppercase">Key Highlights (Comma-separated)</label>
+                            <input type="text" name="highlights" id="highlights" class="form-control" value="{{ destination.highlights if destination else '' }}" placeholder="Zunjar Machi, Budhla Machi, Mengai Temple">
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" name="featured" id="featured" {% if destination and destination.featured %}checked{% endif %}>
+                            <label class="form-check-label fw-semibold text-dark" for="featured">
+                                Feature this destination on homepage popular carousel
+                            </label>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-maha-primary px-4 py-2 fs-6">
+                                <i class="fa-solid fa-floppy-disk me-1"></i> {{ action }} Destination
+                            </button>
+                            <a href="{{ url_for('admin_dashboard') }}#destinations" class="btn btn-outline-secondary px-4 py-2">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

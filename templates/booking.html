@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block title %}Book Your Trip – MahaTravel | Online Maharashtra Tour Booking{% endblock %}
+
+{% block content %}
+<!-- Page Header Banner -->
+<div class="py-4" style="background: linear-gradient(135deg, rgba(13, 71, 161, 0.95), rgba(230, 81, 0, 0.90)); color: #fff;">
+    <div class="container text-center">
+        <span class="category-pill category-Fort mb-1"><i class="fa-solid fa-lock text-warning me-1"></i> Secure Booking Portal</span>
+        <h1 class="display-6 fw-bold text-white mb-1">Book Your Maharashtra Journey</h1>
+        <p class="small text-white opacity-90 mb-0">Complete your reservation in 3 easy steps with instant confirmation voucher</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Left: Booking Form -->
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <form action="{{ url_for('book') }}" method="POST" id="booking_form">
+                    
+                    <!-- Section 1: Destination & Package Selection -->
+                    <div class="mb-4 pb-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">1</span>
+                            <h5 class="fw-bold text-dark mb-0">Select Destination & Package</h5>
+                        </div>
+
+                        <!-- Destination Dropdown -->
+                        <div class="mb-3">
+                            <label for="booking_destination" class="form-label fw-bold small text-muted text-uppercase">
+                                <i class="fa-solid fa-location-dot text-danger me-1"></i> Destination *
+                            </label>
+                            <select name="destination_id" id="booking_destination" class="form-select form-select-lg" required>
+                                <option value="">-- Choose Your Destination --</option>
+                                {% for d in destinations %}
+                                <option value="{{ d.id }}" {% if selected_dest_id == d.id %}selected{% endif %}>
+                                    {{ d.name }} ({{ d.location }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Package Dropdown -->
+                        <div class="mb-3">
+                            <label for="booking_package" class="form-label fw-bold small text-muted text-uppercase">
+                                <i class="fa-solid fa-suitcase-rolling text-warning me-1"></i> Tour Package *
+                            </label>
+                            <select name="package_id" id="booking_package" class="form-select form-select-lg" required>
+                                <option value="">-- Choose Destination First --</option>
+                                {% for p in packages %}
+                                    {% if not selected_dest_id or p.destination_id == selected_dest_id %}
+                                    <option value="{{ p.id }}" 
+                                            data-price="{{ p.price }}" 
+                                            data-duration="{{ p.duration }}" 
+                                            data-inclusions="{{ p.inclusions }}"
+                                            {% if selected_pkg_id == p.id %}selected{% endif %}>
+                                        {{ p.package_name }} ({{ p.duration }}) – ₹{{ "{:,.0f}".format(p.price) }}
+                                    </option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                            <span class="small text-muted mt-1 d-block"><i class="fa-solid fa-circle-info text-primary me-1"></i> Packages auto-refresh based on selected destination</span>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Travel Details -->
+                    <div class="mb-4 pb-3 border-bottom">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">2</span>
+                            <h5 class="fw-bold text-dark mb-0">Date & Travelers</h5>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="travel_date" class="form-label fw-bold small text-muted text-uppercase">
+                                    <i class="fa-solid fa-calendar-day text-primary me-1"></i> Travel Date *
+                                </label>
+                                <input type="date" name="travel_date" id="travel_date" class="form-control form-control-lg" min="{{ min_date }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="number_of_travellers" class="form-label fw-bold small text-muted text-uppercase">
+                                    <i class="fa-solid fa-users text-primary me-1"></i> Number of Travelers *
+                                </label>
+                                <input type="number" name="number_of_travellers" id="number_of_travellers" class="form-control form-control-lg" min="1" max="25" value="1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Contact Information -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">3</span>
+                            <h5 class="fw-bold text-dark mb-0">Lead Passenger Contact Details</h5>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="contact_name" class="form-label fw-bold small text-muted text-uppercase">
+                                <i class="fa-solid fa-user text-secondary me-1"></i> Full Name *
+                            </label>
+                            <input type="text" name="contact_name" id="contact_name" class="form-control" placeholder="Enter traveler's full name" value="{% if user_info %}{{ user_info.name }}{% endif %}" required>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="contact_email" class="form-label fw-bold small text-muted text-uppercase">
+                                    <i class="fa-solid fa-envelope text-secondary me-1"></i> Email Address *
+                                </label>
+                                <input type="email" name="contact_email" id="contact_email" class="form-control" placeholder="Confirmation will be sent here" value="{% if user_info %}{{ user_info.email }}{% endif %}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contact_phone" class="form-label fw-bold small text-muted text-uppercase">
+                                    <i class="fa-solid fa-phone text-secondary me-1"></i> Mobile Number *
+                                </label>
+                                <input type="tel" name="contact_phone" id="contact_phone" class="form-control" placeholder="e.g. +91 98765 43210" value="{% if user_info %}{{ user_info.phone or '' }}{% endif %}" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="special_requests" class="form-label fw-bold small text-muted text-uppercase">
+                                <i class="fa-solid fa-comment-dots text-secondary me-1"></i> Special Requests (Optional)
+                            </label>
+                            <textarea name="special_requests" id="special_requests" rows="2" class="form-control" placeholder="Vegetarian meals, senior citizen ground floor room, wheel chair, pickup point..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-maha-primary w-100 py-3 fs-5 fw-bold shadow-lg">
+                        <i class="fa-solid fa-circle-check me-2"></i> Confirm Booking Now
+                    </button>
+
+                    <div class="text-center mt-3 small text-muted">
+                        <i class="fa-solid fa-shield-halved text-success me-1"></i> Instant Booking ID &bull; 100% Secure &bull; No Hidden Charges
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Dynamic Booking Summary Card -->
+        <div class="col-lg-5">
+            <div class="booking-summary-card">
+                <h4 class="fw-bold mb-3 border-bottom pb-2 text-dark">
+                    <i class="fa-solid fa-receipt text-warning me-2"></i> Booking Summary
+                </h4>
+
+                <div class="mb-3">
+                    <span class="small text-muted text-uppercase fw-bold">Destination</span>
+                    <h5 class="fw-bold text-primary mb-0" id="summary_dest_name">
+                        {% if selected_dest_id %}
+                            {% for d in destinations if d.id == selected_dest_id %}{{ d.name }}{% endfor %}
+                        {% else %}
+                            Select a destination
+                        {% endif %}
+                    </h5>
+                </div>
+
+                <div class="mb-3">
+                    <span class="small text-muted text-uppercase fw-bold">Selected Package</span>
+                    <div class="fw-semibold text-dark" id="summary_pkg_name">Select a package</div>
+                    <span class="badge bg-light text-secondary border mt-1" id="summary_pkg_duration">--</span>
+                </div>
+
+                <hr class="my-3">
+
+                <!-- Price Breakdown -->
+                <div class="price-breakdown-row">
+                    <span>Rate Per Person:</span>
+                    <span class="fw-semibold" id="summary_per_person">₹0</span>
+                </div>
+
+                <div class="price-breakdown-row">
+                    <span>Number of Travelers:</span>
+                    <span class="fw-semibold" id="summary_travellers">1</span>
+                </div>
+
+                <div class="price-breakdown-row">
+                    <span>Base Amount:</span>
+                    <span class="fw-semibold" id="summary_base_price">₹0</span>
+                </div>
+
+                <div class="price-breakdown-row">
+                    <span>Tourism GST (5%):</span>
+                    <span class="fw-semibold" id="summary_tax">₹0</span>
+                </div>
+
+                <div class="price-breakdown-row total">
+                    <span>Total Amount:</span>
+                    <span id="summary_grand_total">₹0</span>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-4 p-3 rounded-3 bg-light border small text-muted">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="fa-solid fa-check text-success"></i>
+                        <span>Immediate Booking Reference Generated</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="fa-solid fa-check text-success"></i>
+                        <span>Printable Official Ticket Voucher</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-check text-success"></i>
+                        <span>Dedicated Tour Manager Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
