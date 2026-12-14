@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MahaTravel – Explore Maharashtra 🚩
 
 A modern, responsive, full-stack travel and tourism booking web platform designed for exploring Maharashtra's historic forts, revered temples, lush hill stations, coastal beaches, and ancient UNESCO caves.
@@ -191,3 +192,7 @@ http://127.0.0.1:5000
 
 ## 📄 License
 Crafted with pride for Maharashtra Tourism. All rights reserved.
+=======
+# Mahatravel_Explore_Maharashtra-
+MahaTravel – Explore Maharashtra is a travel booking website that helps users discover and book trips to Maharashtra's famous forts, temples, cities, and tourist destinations.
+>>>>>>> 6630e29992aac124deffabc45d9ac549d932e912
